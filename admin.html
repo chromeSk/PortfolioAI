@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <h1 class="logo">Admin Panel</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">View Portfolio</a></li>
+                    <li><a href="#" onclick="logout()">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section id="admin-dashboard">
+        <div class="container">
+            <h2>Portfolio Admin Dashboard</h2>
+            <p>Manage your portfolio content here</p>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showTab('personal')">Personal Info</button>
+                <button class="tab-btn" onclick="showTab('about')">About Section</button>
+                <button class="tab-btn" onclick="showTab('projects')">Projects</button>
+                <button class="tab-btn" onclick="showTab('contact')">Contact Info</button>
+            </div>
+
+            <div id="personal-tab" class="tab-content active">
+                <h3>Personal Information</h3>
+                <form id="personal-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" value="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="title">Professional Title</label>
+                        <input type="text" id="title" name="title" value="Web Developer">
+                    </div>
+                    <div class="form-group">
+                        <label for="hero-text">Hero Section Text</label>
+                        <textarea id="hero-text" name="hero-text">I'm a passionate developer creating amazing web experiences.</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Personal Info</button>
+                </form>
+            </div>
+
+            <div id="about-tab" class="tab-content">
+                <h3>About Section</h3>
+                <form id="about-form">
+                    <div class="form-group">
+                        <label for="about-description">About Description</label>
+                        <textarea id="about-description" name="about-description">Hello! I'm a web developer with experience in HTML, CSS, JavaScript, and various frameworks. I love creating beautiful and functional websites that provide great user experiences.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="skills">Skills (comma-separated)</label>
+                        <input type="text" id="skills" name="skills" value="HTML5, CSS3, JavaScript, React, Node.js">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save About Info</button>
+                </form>
+            </div>
+
+            <div id="projects-tab" class="tab-content">
+                <h3>Projects Management</h3>
+                <div id="projects-list">
+                    <!-- Projects will be loaded here -->
+                </div>
+                <button onclick="addNewProject()" class="btn btn-secondary">Add New Project</button>
+            </div>
+
+            <div id="contact-tab" class="tab-content">
+                <h3>Contact Information</h3>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" value="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" value="+1 (555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" value="Your City, Country">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Contact Info</button>
+                </form>
+
+                <h3 style="margin-top: 40px;">Messages from Visitors</h3>
+                <div id="messages-container">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Reply Modal -->
+            <div id="reply-modal" class="modal">
+                <div class="modal-content large-modal">
+                    <span class="close" onclick="closeReplyModal()">&times;</span>
+                    <h3>Reply to Message</h3>
+                    <div id="original-message">
+                        <!-- Original message will be shown here -->
+                    </div>
+                    <form id="reply-form">
+                        <input type="hidden" id="reply-message-index">
+                        <div class="form-group">
+                            <label for="reply-subject">Subject</label>
+                            <input type="text" id="reply-subject" name="subject" required placeholder="Re: Your message">
+                        </div>
+                        <div class="form-group">
+                            <label for="reply-content">Your Reply</label>
+                            <textarea id="reply-content" name="content" required rows="8" placeholder="Type your reply here..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Send Reply</button>
+                            <button type="button" onclick="closeReplyModal()" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">Add/Edit Project</h3>
+            <form id="project-form">
+                <input type="hidden" id="project-id" name="project-id">
+                <div class="form-group">
+                    <label for="project-name">Project Name</label>
+                    <input type="text" id="project-name" name="project-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="project-description">Description</label>
+                    <textarea id="project-description" name="project-description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="project-tech">Technologies (comma-separated)</label>
+                    <input type="text" id="project-tech" name="project-tech" required>
+                </div>
+                <div class="form-group">
+                    <label for="project-features">Features (one per line)</label>
+                    <textarea id="project-features" name="project-features" placeholder="Feature 1&#10;Feature 2&#10;Feature 3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Project</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

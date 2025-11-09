@@ -1,0 +1,128 @@
+/* Messages Page Styles */
+#messages-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+    min-height: calc(100vh - 80px);
+}
+
+#user-messages-container {
+    display: grid;
+    gap: 30px;
+}
+
+.user-message-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #667eea;
+}
+
+.user-message-card.replied {
+    border-left-color: #28a745;
+}
+
+.message-thread {
+    display: grid;
+    gap: 20px;
+}
+
+.original-message, .reply-message {
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.original-message {
+    background: #f8f9fa;
+    border-left: 4px solid #667eea;
+}
+
+.reply-message {
+    background: #e8f8e8;
+    border-left: 4px solid #28a745;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.message-header h4 {
+    margin: 0;
+    color: #333;
+}
+
+.message-date {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.message-content {
+    line-height: 1.6;
+    color: #555;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-badge.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-badge.read {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.status-badge.replied {
+    background: #d4edda;
+    color: #155724;
+}
+
+.no-messages-card {
+    text-align: center;
+    background: #fff;
+    padding: 60px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.no-messages-card h3 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.no-messages-card p {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .user-message-card {
+        padding: 20px;
+    }
+
+    .message-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .original-message, .reply-message {
+        padding: 15px;
+    }
+}

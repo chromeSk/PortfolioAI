@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Messages - Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="messages.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <h1 class="logo">My Messages</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Portfolio</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section id="messages-section">
+        <div class="container">
+            <h2>Your Messages</h2>
+            <p class="section-subtitle">Check replies to your messages</p>
+
+            <div id="user-messages-container">
+                <!-- Messages will be loaded here -->
+            </div>
+
+            <div id="no-messages" style="display: none;">
+                <div class="no-messages-card">
+                    <h3>No messages yet</h3>
+                    <p>You haven't sent any messages or haven't received replies yet.</p>
+                    <a href="index.html#contact" class="btn btn-primary">Send a Message</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="messages.js"></script>
+    <script>
+        // Auto-refresh messages every 30 seconds to show updated status
+        setInterval(function() {
+            if (window.location.pathname.includes('messages.html')) {
+                loadUserMessages();
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
